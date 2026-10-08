@@ -1,0 +1,9 @@
+{
+  "machine": "machine/default.json",
+  "filament": "filament/pla.json",
+  "process": {
+    "0.12mm": "process/fine.json",
+    "0.20mm": "process/standard.json",
+    "0.28mm": "process/draft.json"
+  }
+}

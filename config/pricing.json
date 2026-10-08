@@ -1,0 +1,19 @@
+{
+  "version": "website-v1",
+  "material_rate_per_gram": 6.5,
+  "machine_rate_per_hour": 25,
+  "prep_fee_per_unit": 75,
+  "layer_multipliers": {
+    "0.12mm": 1.25,
+    "0.20mm": 1,
+    "0.28mm": 0.85
+  },
+  "finish_fees": {
+    "Standard Raw Print": 0,
+    "Hand-Sanded & Smoothed": 90,
+    "Primer Coated & Ready to Paint": 160
+  },
+  "custom_color_fee": 60,
+  "shipping_fee": 79,
+  "free_shipping_above": 1200
+}
