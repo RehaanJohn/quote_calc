@@ -4,7 +4,7 @@ Standalone DreamForge quote API. Upload an STL, slice it with OrcaSlicer, and pr
 
 ## Status
 
-The service, parsing, pricing, cache, and Docker/Railway configuration are implemented. Calibrated printer presets are required before real slicing works. No placeholder printer settings or fabricated estimates are used. The website and admin apps are not yet connected to this API.
+The service, parsing, pricing, cache, and Docker/Railway configuration are implemented. The supplied Ender-5 S1 0.4 mm nozzle bundle is now imported, using the selected `fineeee` process and PLA `main` filament. These presets are included in the Docker image. DreamForge frontend integration is implemented locally and uses `NEXT_PUBLIC_QUOTE_API_URL`; its deployment must be updated separately. The admin app is not connected.
 
 Initial uploads are STL only (maximum 50 MiB). 3MF/OBJ/STEP support is deferred until model import and preset override behavior can be validated. Quantity prices repeated single-model print runs, not a packed multi-copy plate.
 
@@ -25,7 +25,16 @@ For local macOS use, set `ORCA_BIN` to the installed OrcaSlicer executable, and 
 
 ## Calibrated presets
 
-Export resolved JSON settings for the actual printer, nozzle, and PLA material from OrcaSlicer. Include complete inherited settings: files containing a nonempty `inherits` property are rejected to avoid relying on an unspecified local preset registry.
+The supplied bundle has been resolved against the installed OrcaSlicer 2.3.2 Creality vendor profiles. All qualities use the selected `fineeee` process with its three walls, automatic tree supports, and top-surface ironing. The derived Standard and Draft profiles change only layer height to match the existing frontend controls. Source and metadata adjustments are recorded in `presets/provenance.json`.
+
+To import a replacement bundle:
+
+```sh
+node scripts/import-presets.js /path/to/printer.orca_printer \
+  /path/to/OrcaSlicer/profiles/Creality fineeee 'Creality Generic PLA- main'
+```
+
+The importer reads JSON as configuration data, resolves inheritance, and normalizes preset type/origin metadata required by the CLI. It does not extract or execute archive contents. If replacing files manually, include complete inherited settings: files containing a nonempty `inherits` property are rejected to avoid relying on an unspecified local preset registry.
 
 Place them at these paths, or change `presets/manifest.json`:
 
@@ -87,9 +96,13 @@ docker run --rm --platform linux/amd64 -p 8080:8080 \
   quote-calc
 ```
 
-Add presets before building. Connect this repository to Railway, choose the Dockerfile build, and set `CORS_ORIGINS` for your actual frontend domains. Railway injects `PORT`; `/health` is the configured liveness probe. Verify `/ready`, then slice a known model and compare grams/time with the desktop slicer before enabling frontend quotes. Start with one concurrent job and size memory/CPU from measurements.
+Presets are already included. Connect this repository to Railway, choose the Dockerfile build, and set `CORS_ORIGINS` for your actual frontend domains. Railway injects `PORT`; `/health` is the configured liveness probe. Verify `/ready`, then slice a known model and compare grams/time with the desktop slicer before enabling frontend quotes. Start with one concurrent job and size memory/CPU from measurements.
 
-A real local smoke test passed with macOS OrcaSlicer 2.3.2 and temporary, flattened bundled Ender-5 S1/PLA profiles: a generated 20 mm cube at 20% infill and 0.20 mm layers returned 4.28 g and 1,541 seconds through the service parser. Increasing infill to 50% returned 6.31 g and 2,336 seconds, confirming the CLI override changes the slice. These bundled profiles were used only for validation and are not production calibration. The Linux 2.4.2 container build still needs verification with Docker running. API tests inject a test slicer and do not establish prediction accuracy for your printer.
+A real local smoke test passed with macOS OrcaSlicer 2.3.2 and temporary, flattened bundled Ender-5 S1/PLA profiles: a generated 20 mm cube at 20% infill and 0.20 mm layers returned 4.28 g and 1,541 seconds through the service parser. Increasing infill to 50% returned 6.31 g and 2,336 seconds, confirming the CLI override changes the slice. These bundled profiles were used only for validation and are not production calibration. The imported bundle was also sliced locally: Fine returned 5.48 g / 3,880 s; Standard 5.55 g / 2,689 s; Draft 5.59 g / 2,176 s. The Linux 2.4.2 image built successfully and completed all three real HTTP quotes; results are recorded in `DEPLOYMENT.md`. API tests inject a test slicer and do not establish prediction accuracy for your printer.
+
+## Deployment and frontend connection
+
+Follow [DEPLOYMENT.md](./DEPLOYMENT.md) for Railway variables, a deployed-model smoke test, and the frontend environment setting.
 
 ## References
 

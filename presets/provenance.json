@@ -1,0 +1,15 @@
+{
+  "bundle_filename": "Creality Ender-5 S1 0.4 nozzle.orca_printer",
+  "bundle_sha256": "4d512b5e2d349a0811203130ad2b06770d74b2c2deb8aca01e5e92edc878cc07",
+  "printer": "Creality Ender-5 S1 0.4 nozzle",
+  "nozzle_diameter": [
+    "0.4"
+  ],
+  "source_process": "fineeee",
+  "source_process_layer_height": "0.12",
+  "source_filament": "Creality Generic PLA- main",
+  "preset_version": "2.3.2.60",
+  "inherited_settings_source": "OrcaSlicer installed vendor profiles (Creality)",
+  "metadata_changes": "CLI requires a preset type and lowercase from=system for resolved presets; exported origin metadata is normalized without changing print settings.",
+  "process_changes": "All qualities use the chosen process. Only layer height changes: fine=0.12, standard=0.20, draft=0.28 mm. Infill is overridden by the API request."
+}
